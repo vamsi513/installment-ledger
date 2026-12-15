@@ -46,7 +46,10 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-q"
+addopts = "-q -m 'not e2e'"
+markers = [
+  "e2e: starts the complete Docker Compose stack and is excluded from default test runs",
+]
 
 # Scoped to the assistant package on purpose. The ledger predates this config
 # and type checking it would mean editing files the assistant has no business
